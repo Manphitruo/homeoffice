@@ -6,7 +6,7 @@
 /*   By: munoguer <munoguer@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:49:42 by munoguer          #+#    #+#             */
-/*   Updated: 2026/11/25 17:21:15 by munoguer         ###   ########.fr       */
+/*   Updated: 2026/12/04 19:12:58 by munoguer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,11 @@
 #include <stdint.h>
 
 int		ft_printf(const char *format, ...);
-void	ft_itoa_base(uintptr_t n, char *base);
-void	ft_putunsig(unsigned int num);
-void	ft_puthex(int num, int up);
+int		ft_putchar(char c, int fd);
+int		ft_putstr(char *s, int fd);
+int		ft_putnbr(long n, int fd);
+int		ft_putptr(uintptr_t n);
+int		ft_putunsig(unsigned int num);
+int		ft_puthex(uintptr_t num, int up);
 
 #endif
