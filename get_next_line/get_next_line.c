@@ -6,7 +6,7 @@
 /*   By: munoguer <munoguer@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:39:23 by munoguer          #+#    #+#             */
-/*   Updated: 2026/12/10 16:07:18 by munoguer         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:02:21 by munoguer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,4 +15,5 @@
 char	*get_next_line(int fd)
 {
 	
+	read()
 }
