@@ -6,7 +6,7 @@
 /*   By: munoguer <munoguer@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:26:07 by munoguer          #+#    #+#             */
-/*   Updated: 2026/12/04 19:18:58 by munoguer         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:11:04 by munoguer         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ int	ft_putnbr(long num, int fd)
 	if (num < 0)
 	{
 		num = -num;
-		write(fd, "-", 1);
+		if (write(fd, "-", 1) == -1)
+			return(-1);
 		n_chrs++;
 	}
 	if (num > 9)
@@ -46,7 +47,8 @@ int	ft_putnbr(long num, int fd)
 		n_chrs++;
 	}
 	c = (num % 10) + '0';
-	write(fd, &c, 1);
+	if (write(fd, &c, 1) == -1)
+		return (-1);
 	return (n_chrs);
 }
 
@@ -62,7 +64,8 @@ int	ft_putunsig(unsigned int num)
 		n_chrs++;
 	}
 	c = (num % 10) + '0';
-	write(1, &c, 1);
+	if(write(1, &c, 1) == -1)
+		return (-1);
 	return (1 + n_chrs);
 }
 
@@ -80,6 +83,7 @@ int	ft_puthex(uintptr_t num, int up)
 		ft_puthex(num / 16, up);
 		n_chrs++;
 	}
-	write(1, &base[num % 16], 1);
-	return(1 + n_chrs);
+	if(write(1, &base[num % 16], 1) == -1)
+		return (-1);
+	return (1 + n_chrs);
 }
